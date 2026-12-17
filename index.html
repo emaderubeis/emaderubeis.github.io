@@ -1,315 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emanuele's homepage</title>
-    <style>
-        :root {
-            --primary: #60a5fa;
-            /* Soft Blue */
-            --bg-dark: #0f172a;
-            /* Deep Space Navy */
-            --card-bg: #1e293b;
-            --base-font-size: 2.1rem;
-            /* Slate Gray */
-            --text-main: #f1f5f9;
-            --text-dim: #94a3b8;
-            --accent: #38bdf8;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emanuele De Rubeis</title>
 
-        body {
-            font-family: Palatino, 'Palatino Linotype', 'Book Antiqua', serif;
-            font-size: 1.1rem;
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-        }
+<!--
+  =====================================================================
+  HOW TO EDIT THIS PAGE (quick guide)
+  =====================================================================
+  - You only need to change the TEXT between the tags in the <body> below.
+  - Each section starts with a comment like  ===== ABOUT =====
+  - To add an item to a list, copy one whole <li> ... </li> line and edit it.
+  - A link looks like:  <a href="https://address">text shown</a>
+  - Bold text:  <b>like this</b>      Line break:  <br>
+  - To change colors or fonts, edit the 6 lines under ":root" just below.
+  =====================================================================
+-->
 
-        /* Hero Header Section */
-        header {
-            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-            padding: 4rem 2rem;
-            text-align: center;
-            border-bottom: 1px solid #334155;
-        }
+<style>
+  /* ---- CHANGE THE LOOK HERE ---- */
+  :root {
+    --paper:  #f3efe3;   /* page background (try #111 for dark mode) */
+    --ink:    #1f1f1f;   /* main text color (try #e8e6df for dark mode) */
+    --faded:  #6b665a;   /* dates and small text */
+    --link:   #1a3fb0;   /* links */
+    --accent: #b0361a;   /* headings marker and highlights */
+    --font:   "Courier New", Courier, "Lucida Console", monospace;
+  }
 
-        .profile-container {
-            max-width: 900px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-        }
+  /* ---- You normally don't need to touch anything below ---- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .page { max-width: 760px; margin: 0 auto; padding: 3rem 1.5rem 2rem; }
 
-        header h1 {
-            font-size: 3.5rem;
-            margin: 0;
-            letter-spacing: -1px;
-            background: linear-gradient(to right, #fff, var(--primary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
+  header { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; }
+  header img {
+    width: 130px; height: 130px; object-fit: cover;
+    border: 2px solid var(--ink); padding: 3px; background: var(--paper);
+    filter: grayscale(30%) contrast(1.05);
+  }
+  h1 { font-size: 1.9rem; margin: 0; letter-spacing: 1px; }
+  h1::after { content: "_"; color: var(--accent); animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .tagline { margin: .3rem 0 0; color: var(--faded); }
 
-        .profile-img {
-            width: 180px;
-            height: 180px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--card-bg);
-            box-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
-        }
+  nav { margin: 2rem 0 0; padding: .6rem 0; border-top: 1px dashed var(--ink); border-bottom: 1px dashed var(--ink); }
+  nav a { margin-right: 1rem; white-space: nowrap; }
+  nav a::before { content: "["; color: var(--faded); }
+  nav a::after  { content: "]"; color: var(--faded); }
 
-        .side-image {
-            position: fixed;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 200px;
-            /* Adjust based on your needs */
-            z-index: -1;
-            /* Keeps them behind your main content cards */
-            opacity: 0.4;
-            /* Makes them subtle so they don't distract */
-        }
+  h2 { font-size: 1.15rem; margin: 2.6rem 0 .8rem; text-transform: uppercase; letter-spacing: 2px; }
+  h2::before { content: "## "; color: var(--accent); }
 
-        .left-side {
-            left: -50px;
-        }
+  a { color: var(--link); text-decoration: none; border-bottom: 1px dotted var(--link); }
+  a:hover { background: var(--link); color: var(--paper); border-bottom-color: transparent; }
 
-        .right-side {
-            right: 300px;
-        }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { position: relative; padding-left: 1.6rem; margin-bottom: 1rem; }
+  li::before { content: ">"; position: absolute; left: 0; color: var(--accent); }
 
-        /* Hide on mobile to prevent overlap */
-        @media (max-width: 1300px) {
-            .side-image {
-                display: none;
-            }
-        }
+  .date { color: var(--faded); font-size: .9em; }
+  .figures { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  figure { margin: 0; flex: 1 1 220px; }
+  figure img { width: 100%; border: 1px solid var(--ink); display: block; }
+  figcaption { font-size: .8em; color: var(--faded); margin-top: .3rem; }
 
-        /* Layout */
-        main {
-            max-width: 900px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
-        }
-
-        section {
-            background: var(--card-bg);
-            margin-bottom: 2rem;
-            padding: 2rem;
-            border-radius: 12px;
-            /*font-size: 1.3rem;*/
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            border: 1px solid #334155;
-        }
-
-        h2 {
-            color: var(--primary);
-            border-bottom: 1px solid #334155;
-            padding-bottom: 0.5rem;
-            margin-top: 0;
-        }
-
-        /* List Styling */
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        li {
-            margin-bottom: 1rem;
-            padding-left: 1.2rem;
-            position: relative;
-        }
-
-        li::before {
-            content: "▹";
-            position: absolute;
-            left: 0;
-            color: var(--accent);
-        }
-
-        /* Links */
-        a {
-            color: var(--accent);
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-
-        a:hover {
-            color: white;
-            text-decoration: underline;
-        }
-
-        .badge {
-            background: #334155;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.85rem;
-            color: var(--primary);
-        }
-
-        footer {
-            text-align: center;
-            padding: 3rem 1rem;
-            color: var(--text-dim);
-            font-size: 0.9rem;
-        }
-
-        /* Responsive adjustments */
-        @media (min-width: 768px) {
-            .profile-container {
-                flex-direction: row;
-                text-align: left;
-                justify-content: space-between;
-            }
-        }
-    </style>
+  footer { margin-top: 3.5rem; padding-top: .8rem; border-top: 1px dashed var(--ink); color: var(--faded); font-size: .85em; }
+</style>
 </head>
 
 <body>
+<div class="page">
 
-    <header>
-        <div class="profile-container">
-            <div>
-                <h1 style="background: none; -webkit-text-fill-color: unset; color: white;">Emanuele De Rubeis</h1>
-                <p style="color: var(--text-dim); font-size: 1.2rem;">Ciao! Welcome to my personal website!</p>
-            </div>
-            <img src="images/cv_photo.jpg" alt="Emanuele" class="profile-img">
-        </div>
-        <nav style="margin-top: 2rem; display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap;">
-            <a href="#about" style="color: var(--accent); text-decoration: none; font-size: 1.1rem;">About Me</a>
-            <a href="#skills" style="color: var(--accent); text-decoration: none; font-size: 1.1rem;">Skills</a>
-            <a href="#publications"
-                style="color: var(--accent); text-decoration: none; font-size: 1.1rem;">Publications</a>
-            <a href="#activities" style="color: var(--accent); text-decoration: none; font-size: 1.1rem;">Activities</a>
-            <a href="#contact" style="color: var(--accent); text-decoration: none; font-size: 1.1rem;">Contact</a>
-        </nav>
-    </header>
+  <!-- ===================== HEADER ===================== -->
+  <header>
+    <img src="images/cv_photo.jpg" alt="Photo of Emanuele">
+    <div>
+      <h1>Emanuele De Rubeis</h1>
+      <p class="tagline">Astrophysicist &middot; Hamburg Observatory<br>Ciao! Welcome to my personal website.</p>
+    </div>
+  </header>
 
-    <main>
-        <section id="about">
-            <h2>About Me</h2>
-            <p>Italian astrophysicist, currently working as a post-doctoral researcher at the Hamburg Observatory
-                (Hamburg University, Germany). I like
-                to observe non-thermal phenomena in radio galaxies and galaxy clusters at different radio wavelenghts.
-                Together with this, I also work in HPC and GPU enabling of softwares for radio interferometric
-                imaging.
-            </p>
-            <p>I love sports (huge football and tennis fan), music, and crime novels.</p>
-        </section>
+  <nav>
+    <a href="#about">about</a>
+    <a href="#skills">skills</a>
+    <a href="#publications">publications</a>
+    <a href="#activities">activities</a>
+    <a href="#contact">contact</a>
+  </nav>
 
-        <section id="skills">
-            <h2>Skills</h2>
-            <ul>
-                <li>Data reduction techniques and softwares for several radio interferometers (e.g., LOFAR with
-                    international baselines, VLA, uGMRT, MeerKAT), both in total intensity and polarization</li>
-                <li>Familiar with several programming languages and interfaces (C/C++, Python, Bash, CWL, Fortran, IDL,
-                    definetly *not* HTML), in particular
-                    for parallelization (MPI, OpenMP) and GPU offloading (CUDA, HIP).
-                </li>
-                <li>Developer of Radio Imaging Code Kernels (<a href="https://github.com/ICSC-Spoke3/RICK"
-                        target="_blank">RICK</a>), to parallelize and accelerate algorithms for interferometric imaging
-                </li>
 
-            </ul>
-        </section>
+  <!-- ===================== ABOUT ===================== -->
+  <h2 id="about">About me</h2>
+  <p>
+    Italian astrophysicist, currently a post-doctoral researcher at the Hamburg Observatory
+    (University of Hamburg, Germany). I like to observe non-thermal phenomena in radio galaxies
+    and galaxy clusters at different radio wavelengths. I also work on HPC and GPU enabling of
+    software for radio interferometric imaging.
+  </p>
+  <p>I love sports (huge football and tennis fan), music, and crime novels.</p>
 
-        <div class="side-image left-side">
-            <img src="images/trg_fil.png" alt="Original TRG filaments">
-            </div>
+  <!-- Pictures: to add one, copy a whole <figure> ... </figure> block -->
+  <div class="figures">
+    <figure>
+      <img src="images/trg_fil.png" alt="Radio filaments in Abell 2255">
+      <figcaption>Fig. 1 &mdash; Radio filaments in Abell 2255</figcaption>
+    </figure>
+    <figure>
+      <img src="images/psz2g096.png" alt="Radio relics in PSZ2 G096.88+24.18">
+      <figcaption>Fig. 2 &mdash; Radio relics in PSZ2 G096.88+24.18</figcaption>
+    </figure>
+  </div>
 
-                    <div class="side-image right-side">
-            <img src="images/psz2g096.png" alt="Original TRG filaments">
-            </div>
 
-            <section id="publications">
-                <h2>Publications</h2>
-                Below there is a short list of my last papers as <b>first author</b>. To see all the papers in which I
-                contributed <br>
-                <p><a href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&q=%20author%3A%22De%20Rubeis%2C%20E%22&sort=date%20desc%2C%20bibcode%20desc&p_=0"
-                        target="_blank">→ View full ADS bibliography</a></p>
-                <ul>
-                    <li>
-                        <strong>Revealing the intricacies of radio galaxies and filaments in the merging galaxy cluster
-                            Abell 2255. II. Properties of filaments using multi-frequency radio data
-                            </a></strong><br>
-                        <small>Feb 2026 | <a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...707A..49D/abstract"
-                                target="_blank">View Paper</a></small>
-                    </li>
-                    <li>
-                        <strong>Revealing the intricacies of radio galaxies and filaments in the merging galaxy cluster
-                            Abell
-                            2255. I. Insights from deep LOFAR-VLBI sub-arcsecond resolution images</a></strong><br>
-                        <small>Jul 2025 | <a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...699A.229D/abstract"
-                                target="_blank">View Paper</a></small>
-                    </li>
-                    <li>
-                        <strong>Accelerating radio astronomy imaging with RICK</strong><br>
-                        <small>Jan 2025 | <a href="https://ui.adsabs.harvard.edu/abs/2025A%26C....5000895D/abstract"
-                                target="_blank">View Paper</a></small>
-                    </li>
-                    <li>
-                        <strong>Magnetic fields in the
-                            outskirts of PSZ2 G096.88+24.18 from depolarization analysis of radio relics</strong><br>
-                        <small>Oct 2024 | <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...691A..23D/abstract"
-                                target="_blank">View Paper</a></small>
-                    </li>
-                </ul>
-            </section>
+  <!-- ===================== SKILLS ===================== -->
+  <h2 id="skills">Skills</h2>
+  <ul>
+    <li>Data reduction techniques and software for several radio interferometers (e.g. LOFAR with
+        international baselines, VLA, uGMRT, MeerKAT), both in total intensity and polarization.</li>
+    <li>Familiar with several programming languages and interfaces (C/C++, Python, Bash, CWL, Fortran, IDL,
+        definitely *not* HTML), in particular for parallelization (MPI, OpenMP) and GPU offloading (CUDA, HIP).</li>
+    <li>Developer of the Radio Imaging Code Kernels
+        (<a href="https://github.com/ICSC-Spoke3/RICK" target="_blank">RICK</a>),
+        to parallelize and accelerate algorithms for interferometric imaging.</li>
+  </ul>
 
-            <section id="activities">
-                <h2>Activities</h2>
-                <ul>
-                    <li>Post-doctoral researcher (Nov. 2025 - Today) at the Hamburg Observatory (Hamburg University)
-                    </li>
-                    <br>
-                    <li>PhD in Astropysics (Nov. 2022 - Oct. 2025) at the University of Bologna and at the Istituto di
-                        Radioastronomia (INAF-IRA) (funded by Italian Research Center for High-Performance
-                        Computing <a
-                            href="https://www.supercomputing-icsc.it/en/spoke-3-astrophysics-cosmos-observations-en/"
-                            target="_blank">Fondazione ICSC</a>), entitled "Radio astronomy with LOFAR-VLBI on new
-                        generation HPC systems"</li>
-                    <br>
-                    <li>Winner of PhD mobility grant “Marco Polo” from the University of Bologna to spend 3 months in
-                        Leiden
-                        (Netherlands, March 15th - June 15th 2024)</li>
-                    <br>
-                    <li>Contributed talks in conferences/workshops, most of them of international relevance.</li>
-                    <br>
-                    <li>Tutor for the course "MULTIWAVELENGTH ASTROPHYSICS LABORATORY-Modulo 5" at the faculty of
-                        "Astrophysics and cosmology" (Università di Bologna); support to the students on calibration and
-                        imaging of radio astronomy, Jansky Very Large Array (VLA) data using CASA reduction software
-                        (Sept -
-                        Oct 2023 and 2024).</li>
-                    <br>
-                    <li>Tutor at the PhD school "Computing and High Performance Computing in Astronomy and Astrophysics"
-                        held in Bologna; support to the participants for the MPI parallelism and CUDA programming
-                        architecture for GPU offloading (July 2024).</li>
-                </ul>
-            </section>
 
-            <section id="contact">
-                <h2>Contact</h2>
-                <p>For questions or collaboration: <a
-                        href="mailto:emanuele.de.rubeis@uni-hamburg.de">emanuele.de.rubeis@uni-hamburg.de</a></p>
-                <p>Github: <a href="https://github.com/emaderubeis" target="_blank">emaderubeis</a></p>
-                <p>Twitter: <a href="https://x.com/e_derubeis" target="_blank">@e_derubeis</a></p>
-                <p>Linkedin: <a href="https://www.linkedin.com/in/emanuele-de-rubeis-10522236b/"
-                        target="_blank">Emanuele De
-                        Rubeis</p>
-            </section>
-    </main>
+  <!-- ===================== PUBLICATIONS ===================== -->
+  <!-- To add a paper: copy one whole <li> ... </li> block, put it at the TOP of the list, and edit it -->
+  <h2 id="publications">Publications</h2>
+  <p>
+    A short list of my latest papers as <b>first author</b>.
+    For everything I contributed to:
+    <a href="https://ui.adsabs.harvard.edu/search/fq=%7B!type%3Daqp%20v%3D%24fq_database%7D&fq_database=(database%3Aastronomy%20OR%20database%3Aphysics)&q=%20author%3A%22De%20Rubeis%2C%20E%22&sort=date%20desc%2C%20bibcode%20desc&p_=0" target="_blank">full ADS bibliography</a>
+  </p>
+  <ul>
+    <li>
+      <b>Revealing the intricacies of radio galaxies and filaments in the merging galaxy cluster Abell 2255.
+      II. Properties of filaments using multi-frequency radio data</b><br>
+      <span class="date">Feb 2026 &middot; A&amp;A 707, A49 &middot;</span>
+      <a href="https://ui.adsabs.harvard.edu/abs/2026A%26A...707A..49D/abstract" target="_blank">paper</a>
+    </li>
+    <li>
+      <b>Revealing the intricacies of radio galaxies and filaments in the merging galaxy cluster Abell 2255.
+      I. Insights from deep LOFAR-VLBI sub-arcsecond resolution images</b><br>
+      <span class="date">Jul 2025 &middot; A&amp;A 699, A229 &middot;</span>
+      <a href="https://ui.adsabs.harvard.edu/abs/2025A%26A...699A.229D/abstract" target="_blank">paper</a>
+    </li>
+    <li>
+      <b>Accelerating radio astronomy imaging with RICK</b><br>
+      <span class="date">Jan 2025 &middot; Astronomy &amp; Computing 50 &middot;</span>
+      <a href="https://ui.adsabs.harvard.edu/abs/2025A%26C....5000895D/abstract" target="_blank">paper</a>
+    </li>
+    <li>
+      <b>Magnetic fields in the outskirts of PSZ2 G096.88+24.18 from depolarization analysis of radio relics</b><br>
+      <span class="date">Oct 2024 &middot; A&amp;A 691, A23 &middot;</span>
+      <a href="https://ui.adsabs.harvard.edu/abs/2024A%26A...691A..23D/abstract" target="_blank">paper</a>
+    </li>
+  </ul>
 
-    <footer>
-        <p>&copy; 2026 Emanuele De Rubeis</p>
-    </footer>
 
+  <!-- ===================== ACTIVITIES ===================== -->
+  <h2 id="activities">Activities</h2>
+  <ul>
+    <li><span class="date">Nov 2025 &ndash; today</span><br>
+        Post-doctoral researcher at the Hamburg Observatory (University of Hamburg).</li>
+
+    <li><span class="date">Nov 2022 &ndash; Oct 2025</span><br>
+        PhD in Astrophysics at the University of Bologna and the Istituto di Radioastronomia (INAF-IRA),
+        funded by the Italian Research Center for High-Performance Computing
+        (<a href="https://www.supercomputing-icsc.it/en/spoke-3-astrophysics-cosmos-observations-en/" target="_blank">Fondazione ICSC</a>).
+        Thesis: <i>"Radio astronomy with LOFAR-VLBI on new generation HPC systems"</i>.</li>
+
+    <li><span class="date">Mar &ndash; Jun 2024</span><br>
+        Winner of the "Marco Polo" PhD mobility grant from the University of Bologna, for a 3-month stay in Leiden (Netherlands).</li>
+
+    <li><span class="date">Jul 2024</span><br>
+        Tutor at the PhD school "Computing and High Performance Computing in Astronomy and Astrophysics" (Bologna):
+        support on MPI parallelism and CUDA programming for GPU offloading.</li>
+
+    <li><span class="date">Sep &ndash; Oct 2023 and 2024</span><br>
+        Tutor for the course "Multiwavelength Astrophysics Laboratory &ndash; Module 5" (Astrophysics and Cosmology, University of Bologna):
+        calibration and imaging of Jansky Very Large Array (VLA) data with CASA.</li>
+
+    <li>Contributed talks at conferences and workshops, most of them international.</li>
+  </ul>
+
+
+  <!-- ===================== CONTACT ===================== -->
+  <h2 id="contact">Contact</h2>
+  <ul>
+    <li>Email: <a href="mailto:emanuele.de.rubeis@uni-hamburg.de">emanuele.de.rubeis@uni-hamburg.de</a></li>
+    <li>GitHub: <a href="https://github.com/emaderubeis" target="_blank">emaderubeis</a></li>
+    <li>Twitter/X: <a href="https://x.com/e_derubeis" target="_blank">@e_derubeis</a></li>
+    <li>LinkedIn: <a href="https://www.linkedin.com/in/emanuele-de-rubeis-10522236b/" target="_blank">Emanuele De Rubeis</a></li>
+  </ul>
+
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    &copy; 2026 Emanuele De Rubeis &middot; last updated: Dec 2026
+  </footer>
+
+</div>
 </body>
-
 </html>
